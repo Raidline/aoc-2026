@@ -2,7 +2,6 @@ package internal
 
 import (
 	"bufio"
-	"io"
 	"os"
 )
 
@@ -22,21 +21,20 @@ func LoadFromFile(file string) []string {
 		}
 	}()
 
-	r := bufio.NewReader(filePt)
-
 	var result []string
-	for {
-		b, err := r.ReadBytes('\n')
 
-		if err != nil && err != io.EOF {
-			panic(err)
+	s := bufio.NewScanner(filePt)
+
+	for s.Scan() {
+		t := s.Text()
+
+		if len(t) != 0 {
+			result = append(result, t)
 		}
+	}
 
-		if b == nil {
-			break
-		}
-
-		result = append(result, string(b))
+	if err := s.Err(); err != nil {
+		panic(err)
 	}
 
 	return result
