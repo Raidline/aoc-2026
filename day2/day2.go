@@ -12,9 +12,7 @@ func ExA(lines []string) (int, error) {
 	sum := 0
 	for _, l := range lines {
 		for _, r := range l {
-			fmt.Printf("%c : ", r)
 			waypointIdx := findIdx(r)
-			fmt.Printf("the index for the rune is : [%d], and current : [%d]\n", waypointIdx, currPos)
 
 			if waypointIdx == -1 {
 				return -1, fmt.Errorf("cannot find the rune %c, in the waypoints", r)
@@ -31,11 +29,48 @@ func ExA(lines []string) (int, error) {
 			currPos = waypointIdx
 
 			sum = sum + jump
-			fmt.Printf("jump : [%d], sum : [%d] \n", jump, sum)
 		}
 	}
 
 	return sum, nil
+}
+
+func ExB(lines []string) (int, error) {
+	line := lines[0]
+
+	n := 0
+	minIdx := -1
+	for _, c := range line {
+		idx := findIdx(c)
+		if idx == -1 {
+			return -1, fmt.Errorf("cannot find the rune %c, in the waypoints", c)
+		}
+
+		n++
+		if idx != 0 && (minIdx == -1 || idx < minIdx) {
+			minIdx = idx
+		}
+	}
+
+	if n == 0 {
+		return 0, nil
+	}
+
+	if minIdx == -1 {
+		return len(waypoints) * n, nil
+	}
+
+	return len(waypoints)*(n-1) + minIdx, nil
+}
+
+func calcDist(curr, next int) int {
+	if next > curr {
+		return next - curr
+	} else if curr == next {
+		return len(waypoints)
+	}
+
+	return len(waypoints) - (curr - next)
 }
 
 func findIdx(r rune) int {
