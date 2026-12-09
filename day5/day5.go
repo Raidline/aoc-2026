@@ -23,6 +23,23 @@ type comb struct {
 	to   int
 }
 
+func ExB(lines []string) (int, error) {
+	buttons := make([]comb, 0)
+	for i := range strings.FieldsSeq(lines[0]) {
+		buttons = append(buttons, parse(i))
+	}
+
+	seen := map[int]bool{}
+	exploreB(0, buttons, seen)
+
+	sum := 0
+	for v := range seen {
+		sum += v
+	}
+
+	return sum, nil
+}
+
 func ExA(lines []string) (int, error) {
 	buttons := make([]comb, 0)
 	for i := range strings.FieldsSeq(lines[0]) {
@@ -55,6 +72,21 @@ func parse(s string) comb {
 		return comb{t: ARITHMETIC, ins: ins}
 	default:
 		return comb{t: SINGLE, ins: ins}
+	}
+}
+
+func exploreB(v int, buttons []comb, seen map[int]bool) {
+	if seen[v] {
+		return
+	}
+	seen[v] = true
+
+	for _, b := range buttons {
+		n := apply(b, v)
+		if n > 9999 {
+			continue
+		}
+		exploreB(n, buttons, seen)
 	}
 }
 
