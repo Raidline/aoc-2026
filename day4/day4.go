@@ -8,7 +8,7 @@ import (
 const wildcard = '?'
 const sentinel = '-'
 
-//this code also works for 4B, because we just consider 1 string.. but the algo is the same
+// this code also works for 4B, because we just consider 1 string.. but the algo is the same
 func ExA(lines []string) (int, error) {
 	sum := 0
 
