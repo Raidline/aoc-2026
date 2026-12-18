@@ -8,11 +8,11 @@ import (
 
 func main() {
 
-	fmt.Println("Running exercise 9A")
+	fmt.Println("Running exercise 9B")
 
 	lines := internal.LoadFromFile("day9.txt")
 
-	n, err := day9.ExA(lines)
+	n, err := day9.ExB(lines)
 
 	if err != nil {
 		fmt.Printf("there as been an error while running the exercise : [%s]", err.Error())
